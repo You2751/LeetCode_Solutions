@@ -1,19 +1,10 @@
 class Solution:
     def mergeArrays(self, nums1: List[List[int]], nums2: List[List[int]]) -> List[List[int]]:
-        result = []
-        ptr1 = ptr2 = 0
-        while(ptr1 < len(nums1) and ptr2 < len(nums2)):
-
-            if(nums1[ptr1][0] == nums2[ptr2][0]):
-                result.append([nums1[ptr1][0], nums1[ptr1][1] + nums2[ptr2][1]])
-                ptr1 += 1
-                ptr2 += 1
-            elif(nums1[ptr1][0] > nums2[ptr2][0]):
-                result.append(nums2[ptr2])
-                ptr2 += 1
-            else:
-                result.append(nums1[ptr1])
-                ptr1 += 1
-        result += nums1[ptr1:]
-        result += nums2[ptr2:]
-        return result
+        dic = defaultdict(int)
+        for idx, val in nums1:
+            dic[idx] += val
+        for idx, val in nums2:
+            dic[idx] += val
+        result = [[key, val] for key, val in dic.items()]
+        
+        return sorted(result, key = lambda x:(x[0], x[1]))
