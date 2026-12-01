@@ -1,8 +1,14 @@
 class Solution:
     def minimumRecolors(self, blocks: str, k: int) -> int:
-        result = white = blocks[:k].count('W')
+        dic = defaultdict(int)
+        for i in range(k):
+            dic[blocks[i]] += 1
+        if("W" in dic):
+            result = dic["W"]
+        else:
+            return 0
         for i in range(k, len(blocks)):
-            white += 1 if blocks[i] == 'W' else 0
-            white -= 1 if blocks[i - k] == 'W' else 0
-            result = min(result, white)
+            dic[blocks[i]] += 1
+            dic[blocks[i - k]] -= 1
+            result = min(result, dic["W"])
         return result
