@@ -1,12 +1,11 @@
 class Solution:
     def subarraysDivByK(self, nums: list[int], k: int) -> int:
-        result = 0
-        dic = defaultdict(int)
-        dic[0] = 1
-        curr_sum = 0
+        result = curr_sum = 0
+        prefix = defaultdict(int)
+        prefix[0] = 1
         for num in nums:
             curr_sum += num
             remainder = curr_sum % k 
-            result += dic[remainder]
-            dic[remainder] += 1
+            result += prefix[remainder]
+            prefix[remainder] += 1
         return result
