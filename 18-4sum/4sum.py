@@ -3,10 +3,10 @@ class Solution:
         result = []
         nums.sort()
         n = len(nums)
-        for i in range(len(nums) - 3):
+        for i in range(n - 3):
             if(i > 0 and nums[i] == nums[i - 1]):
                 continue
-            for j in range(i + 1, len(nums) - 2):
+            for j in range(i + 1, n - 2):
                 if(j > i + 1 and nums[j] == nums[j - 1]):
                     continue
                 left, right = j + 1, n - 1
