@@ -1,16 +1,19 @@
 class Solution:
     def areSentencesSimilar(self, a: str, b: str) -> bool:
-        a  = a.split()
+        a = a.split()
         b = b.split()
-        if(len(a) > len(b)):
+        if(len(a) < len(b)):
             a, b = b, a
-        n = len(a)
-        i = 0
-        while(i < n and a[i] == b[i]):
-            i += 1
-        idx2 = len(b) - 1
-        j = n - 1
-        while(j >= 0 and a[j] == b[idx2]):
-            j -= 1
-            idx2 -= 1
-        return j < i
+        start = 0
+        while(start < len(b) and a[start] == b[start]):
+            start += 1
+        if(start == len(b)):
+            return True
+        end = len(b) - 1
+        end2 = len(a) - 1
+        while(end >= 0 and end2 >= 0 and b[end] == a[end2]):
+            end -= 1
+            end2 -= 1
+        distance = start + len(a) - end2 - 1
+        print(distance)
+        return distance >= len(b)
